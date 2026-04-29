@@ -1,0 +1,15 @@
+name: 触发 QA 自动化测试
+on:
+  workflow_dispatch:  # 允许手动触发
+jobs:
+  trigger-qa-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 调用 QA 平台接口
+        env:
+          QA_CI_TOKEN: ${{ secrets.QA_CI_TOKEN }}
+        run: |
+          curl -X POST "http://127.0.0.1:8000/autotest/ci/trigger/" \
+            -H "Content-Type: application/json" \
+            -H "X-CI-TOKEN: $QA_CI_TOKEN" \
+            -d '{"schedule_id": "1"}'
